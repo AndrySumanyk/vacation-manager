@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,6 +13,7 @@ type Employee = {
   full_name: string;
   role: string;
   active: boolean;
+  team_leader?: boolean;
 };
 
 export default function AdminPage() {
@@ -45,11 +47,15 @@ export default function AdminPage() {
       return;
     }
 
-    if (currentEmployee.role !== "admin") {
+    const hasAdminAccess =
+      currentEmployee.role === "admin" ||
+      currentEmployee.team_leader === true;
+
+    if (!hasAdminAccess) {
       setError(
         tr(
-          "Доступ дозволено тільки адміністраторам.",
-          "Přístup je povolen pouze administrátorům."
+          "Доступ дозволено тільки адміністраторам та Team Leader.",
+          "Přístup je povolen pouze administrátorům a Team Leaderům."
         )
       );
       setLoading(false);
@@ -134,10 +140,7 @@ export default function AdminPage() {
 
             {employee && (
               <p className="mt-3 text-xl text-gray-700">
-                {tr(
-                  "Вітаємо,",
-                  "Vítejte,"
-                )}{" "}
+                {tr("Вітаємо,", "Vítejte,")}{" "}
                 <strong>
                   {employee.full_name}!
                 </strong>
@@ -153,10 +156,7 @@ export default function AdminPage() {
               className="rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 font-semibold text-blue-700 hover:bg-blue-100"
             >
               ←{" "}
-              {tr(
-                "Назад",
-                "Zpět"
-              )}
+              {tr("Назад", "Zpět")}
             </Link>
 
             <button
@@ -164,10 +164,7 @@ export default function AdminPage() {
               onClick={handleLogout}
               className="rounded-xl border border-gray-300 bg-white px-5 py-3 font-semibold text-gray-700 hover:bg-gray-100"
             >
-              {tr(
-                "Вийти",
-                "Odhlásit se"
-              )}
+              {tr("Вийти", "Odhlásit se")}
             </button>
           </div>
         </div>
@@ -177,15 +174,10 @@ export default function AdminPage() {
 
           {/* ПРАЦІВНИКИ */}
           <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-            <div className="text-4xl">
-              👥
-            </div>
+            <div className="text-4xl">👥</div>
 
             <h2 className="mt-6 text-2xl font-bold text-gray-900">
-              {tr(
-                "Працівники",
-                "Zaměstnanci"
-              )}
+              {tr("Працівники", "Zaměstnanci")}
             </h2>
 
             <p className="mt-3 text-lg leading-7 text-gray-600">
@@ -199,24 +191,16 @@ export default function AdminPage() {
               href="/admin/employees"
               className="mt-8 inline-block font-semibold text-blue-600 hover:text-blue-700"
             >
-              {tr(
-                "Відкрити",
-                "Otevřít"
-              )} →
+              {tr("Відкрити", "Otevřít")} →
             </Link>
           </div>
 
           {/* ВІДПУСТКИ */}
           <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-            <div className="text-4xl">
-              🏖️
-            </div>
+            <div className="text-4xl">🏖️</div>
 
             <h2 className="mt-6 text-2xl font-bold text-gray-900">
-              {tr(
-                "Відпустки",
-                "Dovolené"
-              )}
+              {tr("Відпустки", "Dovolené")}
             </h2>
 
             <p className="mt-3 text-lg leading-7 text-gray-600">
@@ -230,24 +214,16 @@ export default function AdminPage() {
               href="/admin/vacations"
               className="mt-8 inline-block font-semibold text-blue-600 hover:text-blue-700"
             >
-              {tr(
-                "Відкрити",
-                "Otevřít"
-              )} →
+              {tr("Відкрити", "Otevřít")} →
             </Link>
           </div>
 
           {/* ГРАФІК */}
           <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-            <div className="text-4xl">
-              🗓️
-            </div>
+            <div className="text-4xl">🗓️</div>
 
             <h2 className="mt-6 text-2xl font-bold text-gray-900">
-              {tr(
-                "Графік",
-                "Rozpis směn"
-              )}
+              {tr("Графік", "Rozpis směn")}
             </h2>
 
             <p className="mt-3 text-lg leading-7 text-gray-600">
@@ -261,24 +237,16 @@ export default function AdminPage() {
               href="/calendar"
               className="mt-8 inline-block font-semibold text-blue-600 hover:text-blue-700"
             >
-              {tr(
-                "Відкрити",
-                "Otevřít"
-              )} →
+              {tr("Відкрити", "Otevřít")} →
             </Link>
           </div>
 
           {/* ВИХІДНІ */}
           <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-            <div className="text-4xl">
-              📅
-            </div>
+            <div className="text-4xl">📅</div>
 
             <h2 className="mt-6 text-2xl font-bold text-gray-900">
-              {tr(
-                "Вихідні",
-                "Volné dny"
-              )}
+              {tr("Вихідні", "Volné dny")}
             </h2>
 
             <p className="mt-3 text-lg leading-7 text-gray-600">
@@ -292,10 +260,7 @@ export default function AdminPage() {
               href="/admin/days-off"
               className="mt-8 inline-block font-semibold text-blue-600 hover:text-blue-700"
             >
-              {tr(
-                "Відкрити",
-                "Otevřít"
-              )} →
+              {tr("Відкрити", "Otevřít")} →
             </Link>
           </div>
 
