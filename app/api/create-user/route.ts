@@ -120,7 +120,7 @@ export async function POST(request: Request) {
       await supabaseAdmin
         .from("employees")
         .select(
-          "id, full_name, role, active"
+          "id, full_name, role, active, team_leader"
         )
         .eq(
           "auth_user_id",
@@ -146,13 +146,13 @@ export async function POST(request: Request) {
     }
 
     if (
-      currentEmployee.role !==
-      "admin"
+      currentEmployee.role !== "admin" &&
+      !currentEmployee.team_leader
     ) {
       return NextResponse.json(
         {
           error:
-            "Тільки адміністратор може створювати працівників.",
+            "Тільки адміністратор або Team Leader може створювати працівників.",
         },
         { status: 403 }
       );

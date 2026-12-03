@@ -43,9 +43,13 @@ export async function getCurrentEmployee() {
   return employee;
 }
 
-export async function isAdmin() {
-  const employee =
-    await getCurrentEmployee();
+export async function isAdminOrTeamLeader() {
+  const employee = await getCurrentEmployee();
 
-  return employee?.role === "admin";
+  return employee?.role === "admin" || employee?.team_leader === true;
+}
+
+// Backwards-compatible alias: admin-level access includes Team Leaders.
+export async function isAdmin() {
+  return isAdminOrTeamLeader();
 }

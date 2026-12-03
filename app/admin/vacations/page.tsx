@@ -219,8 +219,8 @@ export default function AdminVacationsPage() {
       }
 
       if (
-        employee.role !==
-        "admin"
+        employee.role !== "admin" &&
+        !employee.team_leader
       ) {
         setError(
           tr("Доступ дозволено тільки адміністраторам.", "Přístup je povolen pouze administrátorům.")
@@ -856,8 +856,8 @@ export default function AdminVacationsPage() {
 
   if (
     currentEmployee &&
-    currentEmployee.role !==
-      "admin"
+    currentEmployee.role !== "admin" &&
+    !currentEmployee.team_leader
   ) {
     return (
       <main className="min-h-screen bg-gray-50 p-8">

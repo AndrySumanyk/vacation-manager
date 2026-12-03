@@ -134,7 +134,7 @@ export default function EmployeesPage() {
     } = await supabase
       .from("employees")
       .select(
-        "id, full_name, role, active"
+        "id, full_name, role, active, team_leader"
       )
       .eq("auth_user_id", user.id)
       .eq("active", true)
@@ -151,7 +151,7 @@ export default function EmployeesPage() {
       return;
     }
 
-    if (currentEmployee.role !== "admin") {
+    if (currentEmployee.role !== "admin" && !currentEmployee.team_leader) {
       setError(
         "Доступ дозволено тільки адміністраторам."
       );
